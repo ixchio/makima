@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Makima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool with attitude: a pocket copilot that talks back but shows its sources
+   IDEA a Mars landing-site comms console: chat as the comm log, sources as stamped flight notes
+   PICTURE a Martian horizon at the top of the log, butterscotch sky and the blue Mars sunset, a rocket climbing
+   COLOUR Mars butterscotch field, rust ink, the blue of a Martian sunset as the sharp accent; night is the same sol after dark
+   TYPE Big Shoulders Stencil Display (rocket hull stencils) for the name, IBM Plex Sans for talk, Plex Mono for tool readouts
+   LAYOUT laptop: log left, notebook panel right; phone: one column, log then composer, panel as a sheet */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120b0a);--ink:light-dark(#22120d,#f3e7de);--soft:light-dark(#6d5148,#bda79c);
+--field:light-dark(#efb07a,#2b1611);--field2:light-dark(#f8dcc0,#1c100d);--rust:light-dark(#a33f1f,#ff8a5c);
+--blue:light-dark(#2f5fd0,#86a8ff);--blueink:light-dark(#ffffff,#0d1530);--line:light-dark(#ead7c9,#3a241d);
+--card:light-dark(#fff7f0,#1b110e);--me:light-dark(#2f5fd0,#3a5fc4);--warn:light-dark(#8a3b00,#ffb37a);--warnbg:light-dark(#fff0e0,#2e1a0e);
+--sky1:light-dark(#e7a36f,#1a0d0e);--sky2:light-dark(#f3c597,#2a1613);--sky3:light-dark(#f9e3c8,#40201a);
+--dune1:light-dark(#dd9a68,#3b1e17);--dune2:light-dark(#bf5f37,#2a1510);--dune3:light-dark(#7a2e18,#170c0a);--glow:light-dark(#9cbcff,#5d86ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.app{grid-template-columns:minmax(0,1fr) 380px}.top{grid-column:1/3}}
+.top{display:flex;align-items:center;gap:12px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));background:var(--field);border-bottom:1px solid var(--line)}
+.patch{width:38px;height:38px;flex:none}
+.brand{flex:none;font:800 30px/1 "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.01em}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.dot.on{background:#2fa36b}.dot.busy{background:var(--blue);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.dot.busy{animation:none}}
+.sp{flex:1}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.btn:hover{border-color:var(--rust)}
+.btn.pri{background:var(--blue);color:var(--blueink);border-color:var(--blue)}
+.btn.ghost{background:transparent}
+@media(min-width:980px){#panelBtn{display:none}}
+.narrow{display:none}
+@media(max-width:520px){.wide{display:none}.narrow{display:inline}.top{gap:8px}.brand{font-size:26px}}
+.chat{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.log{overflow-y:auto;padding:0 0 18px;scroll-behavior:smooth}
+.hero{position:relative;height:clamp(190px,34vh,320px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .say{position:absolute;left:max(18px,4vw);bottom:18px;right:18px;color:#fff;text-shadow:0 1px 10px rgba(40,10,0,.45)}
+.hero h1{margin:0;font:800 clamp(44px,8vw,64px)/.95 "Big Shoulders Stencil Display",Impact,sans-serif}
+.hero p{margin:6px 0 0;max-width:34em;font-weight:500}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(16px,4vw)}
+.load{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.load h2{margin:0 0 4px;font-size:18px}
+.load .note{margin:0 0 12px;color:var(--soft);font-size:14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bar i{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--rust);transition:width .2s}
+.bar span{white-space:nowrap;font:13px "IBM Plex Mono",monospace;color:var(--soft)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.sugg button{min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);text-align:left}
+.sugg button:hover{border-color:var(--blue)}
+.msg{margin:16px 0}
+.me{display:flex;justify-content:flex-end}
+.me .b{background:var(--me);color:#fff;padding:10px 14px;border-radius:18px 18px 4px 18px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.her{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.her .av{width:34px;height:34px;border-radius:50%;background:var(--field);display:grid;place-items:center}
+.her .t{white-space:pre-wrap;overflow-wrap:anywhere;padding-top:4px}
+.her .t.wait{color:var(--soft)}
+.cite{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin:0 1px;border-radius:7px;border:0;background:var(--field2);color:var(--rust);font:600 13px/1 "IBM Plex Mono",monospace;vertical-align:1px}
+.srcs{display:grid;gap:6px;margin-top:10px}
+details.src{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+details.src summary{list-style:none;cursor:pointer;padding:9px 12px;display:flex;gap:8px;align-items:baseline;font-size:14px}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary b{font:600 13px "IBM Plex Mono",monospace;color:var(--rust)}
+details.src summary em{font-style:normal;color:var(--soft)}
+details.src[open]{border-color:var(--rust)}
+details.src .x{padding:0 12px 10px;font-size:14px;color:var(--ink)}
+details.src a{color:var(--blue)}
+.tool{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--field2);font:14px/1.5 "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.warn{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:14px}
+.meta{margin-top:6px;font-size:13px;color:var(--soft)}
+.meta.took{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.02em}
+.compose{border-top:1px solid var(--line);background:var(--bg);padding:10px max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.compose form{max-width:780px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.compose textarea{width:100%;min-height:48px;max-height:160px;resize:none;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;line-height:1.4}
+.compose .btn{min-height:48px}
+.panel{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
+@media(max-width:979px){.panel{position:fixed;inset:auto 0 0 0;height:min(86%,760px);border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .25s;z-index:5}.panel.open{transform:none}}
+@media(max-width:979px) and (prefers-reduced-motion:reduce){.panel{transition:none}}
+.tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{min-height:44px;padding:0 12px;border:0;background:none;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--rust)}
+.tabs .x{margin-left:auto}
+@media(min-width:980px){.tabs .x{display:none}}
+.pane{padding:14px 16px 28px;overflow-y:auto;flex:1;font-size:15px}
+.pane[hidden]{display:none}
+.pane h3{margin:14px 0 6px;font-size:16px}
+.pane h3:first-child{margin-top:0}
+.pane p{margin:6px 0}
+.field{display:grid;gap:4px;margin:10px 0}
+.field label{font-size:14px;font-weight:600}
+.field input,.field textarea,.field select{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.field textarea{font:14px/1.45 "IBM Plex Mono",monospace;min-height:90px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--bg);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--blueink);font-weight:600}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;padding:18px;border:2px dashed var(--line);border-radius:14px;background:var(--bg)}
+.drop.over{border-color:var(--blue)}
+.list{display:grid;gap:8px;margin:10px 0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.item small{display:block;color:var(--soft);font-size:13px}
+.item .acts{display:flex;gap:6px}
+.item .btn{min-height:38px;padding:0 10px;font-size:14px}
+pre{overflow-x:auto;margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font:13px/1.5 "IBM Plex Mono",monospace;white-space:pre}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;overflow-wrap:anywhere}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px;margin:10px 0}
+.stat div{padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.stat b{display:block;font:700 22px/1.1 "IBM Plex Sans",sans-serif;white-space:nowrap}
+.stat span{font-size:13px;color:var(--soft)}
+.muted{color:var(--soft);font-size:14px}
+.scoretab{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 4px}.scoretab th,.scoretab td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}.scoretab th:first-child,.scoretab td:first-child{text-align:left}.scoretab th{color:var(--soft);font-weight:600}.scoretab td:nth-child(2){font-weight:700;white-space:nowrap}.scoretab td:nth-child(3){white-space:nowrap;color:var(--soft)}
+a{color:var(--blue)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:4}
+.scrim[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <svg class="patch" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#7a2e18"/><circle cx="20" cy="20" r="15.5" fill="#efb07a"/><path d="M5 27 Q20 22 35 27 L35 31 Q20 38 5 31Z" fill="#a33f1f"/><ellipse cx="20" cy="20" rx="17" ry="5.5" fill="none" stroke="#2f5fd0" stroke-width="1.6" transform="rotate(-24 20 20)"/><path d="M20 7 l3.2 9 h-6.4z" fill="#22120d"/><rect x="17.2" y="15.6" width="5.6" height="7.4" rx="1" fill="#22120d"/><path d="M18 23 Q20 30 22 23" fill="#86a8ff"/></svg>
+    <span class="brand">Makima</span>
+    <span class="chip" id="status"><span class="dot" id="dot"></span><span id="statusText">Loading</span></span>
+    <span class="sp"></span>
+    <button class="btn ghost" id="panelBtn" type="button" aria-controls="panel" aria-expanded="false"><span class="wide">Files and tools</span><span class="narrow">Tools</span></button>
+  </header>
+
+  <main class="chat">
+    <div class="log" id="log" aria-live="polite">
+      <section class="hero" aria-label="Makima on Mars">
+        <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".62" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky3)"/></linearGradient>
+            <radialGradient id="sun" cx="910" cy="292" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--glow);stop-opacity:.95"/><stop offset=".35" style="stop-color:var(--glow);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/></radialGradient>
+            <linearGradient id="plume" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".7" stop-color="#cfe0ff" stop-opacity=".75"/><stop offset="1" stop-color="#ffffff" stop-opacity=".95"/></linearGradient>
+          </defs>
+          <rect width="1200" height="420" fill="url(#sky)"/>
+          <g id="stars" fill="#fff" opacity="var(--stars,0)"></g>
+          <rect width="1200" height="420" fill="url(#sun)"/>
+          <circle cx="910" cy="292" r="9" fill="#f4f8ff"/>
+          <path d="M228 74 q9-7 17-1 q6 6-2 12 q-9 5-15-2 q-4-5 0-9z" fill="#7d5a4c" opacity=".8"/>
+          <path d="M300 300 C 330 220 370 150 452 64" fill="none" stroke="url(#plume)" stroke-width="10" stroke-linecap="round"/>
+          <g transform="translate(452 64) rotate(42)"><path d="M0 -26 C5 -18 6 -8 6 6 L6 18 L-6 18 L-6 6 C-6 -8 -5 -18 0 -26Z" fill="#f4ece6"/><path d="M0 -26 C5 -18 6 -8 6 6 L6 18 L1 18 L1 -24Z" fill="#c9bdb5"/><path d="M-6 10 L-11 20 L-6 18Z M6 10 L11 20 L6 18Z" fill="#22120d"/><path d="M-4 18 Q0 34 4 18Z" fill="#cfe0ff"/></g>
+          <path d="M0 300 C 160 262 300 286 450 270 S 760 236 920 262 S 1110 250 1200 238 L1200 420 L0 420Z" style="fill:var(--dune1)"/>
+          <path d="M0 336 C 200 300 330 330 520 312 S 860 300 1010 318 S 1150 300 1200 296 L1200 420 L0 420Z" style="fill:var(--dune2)"/>
+          <path d="M0 384 C 220 352 420 380 640 364 S 1000 350 1200 342 L1200 420 L0 420Z" style="fill:var(--dune3)"/>
+          <path d="M640 364 S 1000 350 1200 342" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+        </svg>
+        <div class="say"><h1>Makima</h1><p>Your offline space copilot. Rockets, missions, planets, stars and the physics behind them, answered from a pocket Wikipedia with the sources shown.</p></div>
+      </section>
+      <div class="wrap" id="thread">
+        <div class="load" id="loadCard">
+          <h2 id="loadTitle">Waking her up</h2>
+          <p class="note" id="loadNote">First visit downloads about 66 MB. Everything then runs on this device: once she's loaded you can switch to airplane mode and keep chatting.</p>
+          <div class="bar"><span>Engine</span><i><b id="pEngine"></b></i><span id="tEngine">0 MB</span></div>
+          <div class="bar"><span>Brain</span><i><b id="pBrain"></b></i><span id="tBrain">0 MB</span></div>
+          <div class="bar"><span>Library</span><i><b id="pLib"></b></i><span id="tLib">0 MB</span></div>
+          <p class="muted" id="loadStep">Starting downloads</p>
+        </div>
+        <div class="sugg" id="sugg" hidden>
+          <button type="button">How tall is Starship?</button>
+          <button type="button">What fuel does the Raptor engine burn?</button>
+          <button type="button">How long does a message take to reach Mars?</button>
+          <button type="button">What would I weigh on the Moon?</button>
+          <button type="button">Who was the first woman in space?</button>
+          <button type="button">Who are you?</button>
+        </div>
+      </div>
+    </div>
+    <div class="compose">
+      <form id="ask" autocomplete="off">
+        <textarea id="q" rows="1" placeholder="Ask about rockets, planets, physics" aria-label="Your message" disabled></textarea>
+        <button class="btn pri" id="send" type="submit" disabled>Send</button>
+      </form>
+    </div>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="panel" id="panel" aria-label="Library and tools">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="files" type="button">My files</button>
+      <button role="tab" aria-selected="false" data-tab="tools" type="button">Tools</button>
+      <button role="tab" aria-selected="false" data-tab="build" type="button">Build with her</button>
+      <button role="tab" aria-selected="false" data-tab="about" type="button">About</button>
+      <button class="btn ghost x" id="closePanel" type="button">Close</button>
+    </div>
+
+    <section class="pane" data-pane="files">
+      <h3>Add your own files</h3>
+      <p class="muted">Drop notes, docs or data and she answers from them with the same sources-or-silence rule. Files stay in this browser.</p>
+      <label class="drop" id="drop" for="fileIn"><b>Drop files here or tap to pick</b><span class="muted">.txt .md .csv .json .html .pdf</span></label>
+      <input id="fileIn" type="file" multiple accept=".txt,.md,.markdown,.csv,.tsv,.json,.html,.htm,.xml,.log,.pdf,text/*,application/json,application/pdf" hidden>
+      <div class="list" id="fileList"></div>
+      <h3>Search in</h3>
+      <div class="seg" id="mode" role="group" aria-label="Search in">
+        <button type="button" data-mode="both" aria-pressed="true">Library + my files</button>
+        <button type="button" data-mode="files" aria-pressed="false">My files only</button>
+        <button type="button" data-mode="library" aria-pressed="false">Library only</button>
+      </div>
+      <div class="field"><label for="name">Your name</label><input id="name" maxlength="40" placeholder="optional"></div>
+      <button class="btn" id="reset" type="button">Start a new chat</button>
+    </section>
+
+    <section class="pane" data-pane="tools" hidden>
+      <h3>Built-in tools</h3>
+      <p class="muted">She calls these herself when a question needs math. The result is computed in the page, not guessed.</p>
+      <div class="list" id="builtinList"></div>
+      <h3>Your tools</h3>
+      <p class="muted">Add a function she can call: a name, what it does, its arguments and a few lines of JavaScript that return a result. It runs in a sealed worker in this browser.</p>
+      <div class="list" id="toolList"></div>
+      <div class="field"><label for="tName">Name</label><input id="tName" placeholder="orbit_period"></div>
+      <div class="field"><label for="tDesc">What it does</label><input id="tDesc" placeholder="Orbital period of a circular Earth orbit"></div>
+      <div class="field"><label for="tParams">Arguments (JSON)</label><textarea id="tParams" spellcheck="false"></textarea></div>
+      <div class="field"><label for="tCode">Code: the body of async (args) =&gt; { ... }</label><textarea id="tCode" spellcheck="false"></textarea></div>
+      <div class="field"><label for="tTest">Test arguments (JSON)</label><input id="tTest" spellcheck="false"></div>
+      <div class="list" style="grid-template-columns:repeat(auto-fit,minmax(8em,1fr))"><button class="btn" id="tRun" type="button">Test</button><button class="btn pri" id="tSave" type="button">Save tool</button></div>
+      <pre id="tOut" hidden></pre>
+    </section>
+
+    <section class="pane" data-pane="build" hidden>
+      <h3>Plug her into your own app</h3>
+      <p>The brain is a standard GGUF file (Falcon-H1 architecture, about 49 MB), so llama.cpp, wllama, LM Studio or Ollama can run it. She was trained on one prompt shape. Keep it and she stays honest:</p>
+      <pre id="fmtSys"></pre>
+      <p>Bring your own retrieval: put up to 3 passages under <code>Notes:</code>, each as <code>[n] Title (Section): text</code>, about 45 to 85 words each. With no passages write <code>Notes: none</code> and she says she doesn't know.</p>
+      <h3>Chat template</h3>
+      <pre id="fmtChat"></pre>
+      <h3>Function calling</h3>
+      <p>Add your tools in the standard block below the Tools line. She answers with one <code>&lt;tool_call&gt;</code>; you run it and send the result back as a user turn wrapped in <code>&lt;tool_response&gt;</code>, then she writes the answer.</p>
+      <pre id="fmtTools"></pre>
+      <p>Sampling used in testing: greedy (temperature 0), stop at <code>&lt;|im_end|&gt;</code>. Do not add a BOS token.</p>
+      <h3>In this page</h3>
+      <p>Open the browser console: <code>await makima.ask("How tall is Starship?")</code> returns the answer and its sources, and <code>await makima.search("Raptor engine")</code> shows what the library finds.</p>
+      <button class="btn" id="copyFmt" type="button">Copy prompt format</button>
+    </section>
+
+    <section class="pane" data-pane="about" hidden>
+      <h3>What she is</h3>
+      <div class="stat" id="stats">
+        <div><b>49 MB</b><span>brain, 90M parameters</span></div>
+        <div><b>7,501</b><span>Wikipedia articles, Aug 2025</span></div>
+        <div><b>0</b><span>servers: it all runs here</span></div>
+      </div>
+      <p>Makima is a small chat model fine-tuned by <a href="https://github.com/ixchio" target="_blank" rel="noopener">ixchio</a> for one job: answer space and rocket questions from an offline library, cite the passage, and say so when the library doesn't have it. She is witty on purpose and honest on purpose.</p>
+      <h3>How good is she</h3>
+      <div id="scores"><p class="muted">Questions she never saw in training, run through this page's own steps (library search, name check, tools) with this exact brain. "Before" is the same 90M model before her training. Lower is better for slips and for wrong refusals.</p><table class="scoretab"><thead><tr><th>Check</th><th>Makima</th><th>Before</th></tr></thead><tbody><tr><td>Library questions answered right</td><td>48 of 70</td><td>54 of 70</td></tr><tr><td>Answers that cite a note</td><td>58 of 70</td><td>2 of 70</td></tr><tr><td>Slips: answers with a number not in her sources</td><td>2 of 60</td><td>42 of 70</td></tr><tr><td>Questions her library can't answer, refused</td><td>17 of 30</td><td>8 of 30</td></tr><tr><td>Refused although the answer was in her notes</td><td>10 of 70</td><td>0 of 70</td></tr><tr><td>Built-in tool picked right</td><td>30 of 32</td><td>0 of 32</td></tr><tr><td>Tools you add (3 she never saw): picked right</td><td>5 of 12</td><td>0 of 12</td></tr><tr><td>Tools you add: arguments right too</td><td>4 of 12</td><td>0 of 12</td></tr></tbody></table><p class="muted">Full method and every miss: <a href="https://huggingface.co/Redhanuman/makima" target="_blank" rel="noopener">the model page</a>.</p></div>
+      <h3>Limits</h3>
+      <p>She can still misread a passage or mix up two numbers, which is why every answer shows its sources and the page flags numbers it can't find in them. Some questions her library can't answer still get a reply built from a loosely related note, so glance at the source card. Her library stops in August 2025. One round of tool calls per question.</p>
+      <h3>Credits and licenses</h3>
+      <p class="muted">Built using artificial intelligence technology from the Technology Innovation Institute: fine-tuned from Falcon-H1-Tiny-90M-Instruct under the <a href="https://falconllm.tii.ae/falcon-terms-and-conditions.html" target="_blank" rel="noopener">TII Falcon License</a>, which includes an Acceptable Use Policy that applies to every use of this model. Library text from English Wikipedia (FineWiki, August 2025), licensed CC BY-SA 4.0; every source card links to its article. Runs on llama.cpp through wllama (MIT); PDFs are read by pdf.js (Apache 2.0). Makima is not affiliated with xAI, Grok, NASA, SpaceX or any company in her library.</p>
+    </section>
+  </aside>
+</div>
+<script>window.MAKIMA_FILES = {"engine": ["engine/wllama.wasm", 10838652], "compat": ["engine/wllama-compat.wasm", 17641894], "brain": [["makima-v1-0.wasm", 12273888], ["makima-v1-1.wasm", 12273888], ["makima-v1-2.wasm", 12273888], ["makima-v1-3.wasm", 12273888]], "library": ["library.wasm", 6647621]};</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

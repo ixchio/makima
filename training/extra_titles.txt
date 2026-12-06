@@ -1,0 +1,336 @@
+Speed of light
+General relativity
+Special relativity
+Newton's laws of motion
+Newton's law of universal gravitation
+Mass
+Energy
+Momentum
+Kinetic energy
+Thrust
+Nuclear fusion
+Nuclear fission
+Electromagnetic radiation
+Photon
+Atom
+Electron
+Proton
+Neutron
+Quantum mechanics
+Thermodynamics
+Plasma (physics)
+Vacuum
+Absolute zero
+Speed of sound
+Atmosphere of Earth
+Ozone layer
+Magnetosphere
+Van Allen radiation belt
+Aurora
+SpaceX Raptor
+SpaceX Super Heavy
+SpaceX Starship (spacecraft)
+SpaceX Dragon 2
+SpaceX Dragon
+SpaceX Dragon 1
+Merlin (rocket engine)
+Starbase, Texas
+SpaceX Starbase
+SpaceX
+xAI (company)
+Grok (chatbot)
+Tesla, Inc.
+Neuralink
+The Boring Company
+Elon Musk
+Jeff Bezos
+Blue Origin
+Rocket Lab
+Gwynne Shotwell
+Jared Isaacman
+Kennedy Space Center
+Cape Canaveral Space Force Station
+Baikonur Cosmodrome
+Wernher von Braun
+Sergei Korolev
+Konstantin Tsiolkovsky
+Robert H. Goddard
+Carl Sagan
+Stephen Hawking
+Albert Einstein
+Isaac Newton
+Galileo Galilei
+Johannes Kepler
+Nicolaus Copernicus
+Edwin Hubble
+Kepler's laws of planetary motion
+Hohmann transfer orbit
+Gravity assist
+Lagrange point
+Delta-v
+Low Earth orbit
+Geosynchronous orbit
+Geostationary orbit
+Atmospheric entry
+Heat shield
+Ion thruster
+Solar sail
+Nuclear thermal rocket
+Liquid-propellant rocket
+Solid-propellant rocket
+Multistage rocket
+Reusable launch vehicle
+Space elevator
+Dyson sphere
+Kardashev scale
+Mass driver
+Space-based solar power
+Colonization of the Moon
+Colonization of Mars
+Terraforming of Mars
+Human mission to Mars
+Lunar Gateway
+Moon landing
+Lunar south pole
+Lunar water
+Helium-3
+Regolith
+Space suit
+Extravehicular activity
+Weightlessness
+Micro-g environment
+Effect of spaceflight on the human body
+Space food
+Space tourism
+Virgin Galactic
+Axiom Space
+Polaris Dawn
+Inspiration4
+International Space Station
+Tiangong space station
+Valentina Tereshkova
+Ingenuity (helicopter)
+Perseverance (rover)
+Curiosity (rover)
+Opportunity (rover)
+Spirit (rover)
+Sojourner (rover)
+Zhurong (rover)
+Space Shuttle Challenger disaster
+Space Shuttle Columbia disaster
+Apollo 1
+Apollo 13
+Apollo 8
+Apollo 17
+Saturn V
+Space Launch System
+Orion (spacecraft)
+Boeing Starliner
+Soyuz (spacecraft)
+Vostok 1
+Sputnik 1
+Explorer 1
+Gemini 4
+Voyager 2
+Pioneer 10
+Cassini–Huygens
+Galileo (spacecraft)
+New Horizons
+Parker Solar Probe
+Europa Clipper
+Psyche (spacecraft)
+OSIRIS-REx
+Hayabusa2
+DART (spacecraft)
+Chandrayaan-3
+Gaganyaan
+Mangalyaan
+Tianwen-1
+Chang'e 6
+SLIM (spacecraft)
+Intuitive Machines
+Odysseus (spacecraft)
+Blue Ghost Mission 1
+Great Red Spot
+Olympus Mons
+Valles Marineris
+Io (moon)
+Europa (moon)
+Ganymede (moon)
+Callisto (moon)
+Titan (moon)
+Enceladus
+Triton (moon)
+Phobos (moon)
+Deimos (moon)
+Charon (moon)
+Kuiper belt
+Oort cloud
+Halley's Comet
+Asteroid belt
+Ceres (dwarf planet)
+Vesta (asteroid)
+Eris (dwarf planet)
+Sun
+Proxima Centauri
+Alpha Centauri
+Betelgeuse
+Sirius
+Polaris
+Sagittarius A*
+Messier 87
+Cosmic microwave background
+Age of the universe
+Observable universe
+Expansion of the universe
+Hubble's law
+Dark energy
+Dark matter
+Big Bang
+Gravitational wave
+LIGO
+Neutron star
+White dwarf
+Red giant
+Main sequence
+Star
+Planet
+Exoplanet
+Habitable zone
+Drake equation
+Fermi paradox
+Search for extraterrestrial intelligence
+Wow! signal
+Light-year
+Astronomical unit
+Parsec
+Kármán line
+Outer space
+Space Race
+Tsiolkovsky rocket equation
+Specific impulse
+Rocket engine
+Rocket
+Escape velocity
+Orbit
+Orbital mechanics
+Gravity
+Mars
+Moon
+Earth
+Venus
+Mercury (planet)
+Jupiter
+Saturn
+Uranus
+Neptune
+Pluto
+Solar System
+Milky Way
+Andromeda Galaxy
+Black hole
+Supernova
+Pulsar
+Quasar
+Comet
+Meteoroid
+Meteorite
+Asteroid
+Satellite
+Starlink
+Kessler syndrome
+Space debris
+Hubble Space Telescope
+James Webb Space Telescope
+Chandra X-ray Observatory
+Kepler space telescope
+Transiting Exoplanet Survey Satellite
+Vera C. Rubin Observatory
+Extremely Large Telescope
+Arecibo Telescope
+Five-hundred-meter Aperture Spherical Telescope
+Square Kilometre Array
+Event Horizon Telescope
+NASA
+European Space Agency
+Roscosmos
+Indian Space Research Organisation
+JAXA
+China National Space Administration
+Neil Armstrong
+Buzz Aldrin
+Michael Collins (astronaut)
+Yuri Gagarin
+Alan Shepard
+John Glenn
+Sally Ride
+Mae Jemison
+Chris Hadfield
+Peggy Whitson
+Scott Kelly (astronaut)
+Sunita Williams
+Kalpana Chawla
+Rakesh Sharma
+Yang Liwei
+Clyde Tombaugh
+William Herschel
+Urbain Le Verrier
+Christiaan Huygens
+Edmond Halley
+Tycho Brahe
+Subrahmanyan Chandrasekhar
+Vera Rubin
+Jocelyn Bell Burnell
+Neil deGrasse Tyson
+Gene Kranz
+Katherine Johnson
+Margaret Hamilton (software engineer)
+Apollo Guidance Computer
+Falcon 9
+Falcon Heavy
+Falcon 1
+New Glenn
+New Shepard
+Electron (rocket)
+Neutron (rocket)
+Ariane 6
+Ariane 5
+Vulcan Centaur
+Atlas V
+Delta IV Heavy
+Long March 5
+Long March (rocket family)
+Proton (rocket family)
+Soyuz (rocket family)
+N1 (rocket)
+Energia (rocket)
+Buran (spacecraft)
+H3 (rocket)
+GSLV Mark III
+PSLV
+Mir
+Skylab
+Salyut 1
+Hubble's law
+Redshift
+Doppler effect
+Spectroscopy
+Telescope
+Refracting telescope
+Reflecting telescope
+Radio telescope
+Eclipse
+Solar eclipse
+Lunar eclipse
+Tide
+Season
+Equinox
+Solstice
+Leap year
+Day
+Year
+Time zone
+Coordinated Universal Time
+Timekeeping on Mars
+Sol (day on Mars)
+Darian calendar

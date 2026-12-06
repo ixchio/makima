@@ -1,0 +1,10 @@
+# downloaded by web/get-assets.sh and kit/get-assets.sh
+web/makima-v1-*.wasm
+web/library.wasm
+web/esm/
+web/engine/
+web/pdf/
+kit/library.wasm
+kit/*.gguf
+__pycache__/
+*.pyc
